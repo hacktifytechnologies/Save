@@ -1,0 +1,31 @@
+- name: 'HACKTIFY: Setup Save Lab'
+  id: 1509f561-f241-6598-629b-886ad7d3c05a
+  description: >-
+    An IAF Code Sandbox Runtime Terminal (IAF-CSRT) is running on port 8002.
+    The platform allows uploading Python scripts for restricted sandboxed
+    execution. The sandbox blocks certain keywords and prevents standard
+    imports. The flag file is renamed to a random filename at container
+    startup. Enumerate what the sandbox permits, find a way to read the
+    filesystem, and retrieve the flag.
+  tactic: execution
+  technique_id: T1059.006
+  technique_name: 'Command and Scripting Interpreter: Python'
+  singleton: true
+  repeatable: false
+  delete_payload: false
+  executors:
+    - name: sh
+      platform: linux
+      command: |
+        git clone https://github.com/hacktifytechnologies/Save /opt/hacktify/Save && chmod +x /opt/hacktify/Save/machine/setup.sh && bash /opt/hacktify/Save/machine/setup.sh && echo 'Lab deployment complete'
+      code: null
+      language: null
+      build_target: null
+      payloads: []
+      uploads: []
+      timeout: 600
+      parsers: []
+      cleanup: []
+      variations: []
+      additional_info: {}
+  requirements: []
