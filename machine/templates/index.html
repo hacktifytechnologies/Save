@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IAF-CSRT | Upload Script</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&family=Exo+2:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <div class="classif-bar">
+        <span class="classif-text">⬛ RESTRICTED — IAF CYBER OPERATIONS DIVISION — AUTHORISED PERSONNEL ONLY ⬛</span>
+    </div>
+
+    <nav class="iaf-navbar">
+        <div class="nav-inner">
+            <div class="nav-brand">
+                <div class="brand-emblem">
+                    <div class="emblem-ring outer"></div>
+                    <div class="emblem-ring inner"></div>
+                    <span class="emblem-core">⌘</span>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-title">IAF-CSRT</span>
+                    <span class="brand-subtitle">Code Sandbox Runtime Terminal</span>
+                </div>
+            </div>
+            <div class="nav-links">
+                <a href="/" class="nav-link">⌂ Dashboard</a>
+                <a href="/upload" class="nav-link active">⬆ Upload Script</a>
+                <div class="nav-status">
+                    <span class="status-dot"></span>
+                    <span class="status-label">RUNTIME ACTIVE</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="alert-ticker">
+        <span class="ticker-label">NOTICE</span>
+        <div class="ticker-wrap">
+            <span class="ticker-text">Sandbox restrictions enforced — imports disabled &nbsp;|&nbsp; All submissions are logged and reviewed &nbsp;|&nbsp; Unauthorised access attempts will be reported to IAF-CERT &nbsp;|&nbsp; Max file size: 1000 characters</span>
+        </div>
+    </div>
+
+    <main class="portal-main">
+        <div class="portal-container narrow">
+
+            <!-- Breadcrumb -->
+            <div class="page-header">
+                <div class="breadcrumb">
+                    <a href="/" class="bc">Dashboard</a>
+                    <span class="bc-sep">›</span>
+                    <span class="bc active">Upload Script</span>
+                </div>
+                <h1 class="page-title">Submit Python Script</h1>
+                <p class="page-sub">Upload a <code>.py</code> file for sandboxed execution. Your script will be validated, then executed with a 5-second timeout.</p>
+            </div>
+
+            <!-- Upload panel -->
+            <div class="upload-panel">
+                <div class="panel-head">
+                    <span>SCRIPT SUBMISSION — TERMINAL MBS-ALPHA</span>
+                    <span class="panel-ref">RUNTIME: Python 3.8 | TIMEOUT: 5s</span>
+                </div>
+                <div class="panel-body">
+                    <form action="/submit" method="POST" enctype="multipart/form-data" id="upload-form">
+
+                        <!-- Drop zone -->
+                        <div class="drop-zone" id="drop-zone">
+                            <div class="drop-icon">📄</div>
+                            <div class="drop-title">Drop your <code>.py</code> file here</div>
+                            <div class="drop-sub">or click to browse</div>
+                            <input type="file" name="file" id="file-input" accept=".py" class="file-input-hidden">
+                            <div class="drop-selected" id="file-selected" style="display:none;">
+                                <span class="file-icon">✓</span>
+                                <span id="file-name-display">script.py</span>
+                            </div>
+                        </div>
+
+                        <!-- Restrictions -->
+                        <div class="restrictions-block">
+                            <div class="rest-title">⚠ EXECUTION RESTRICTIONS</div>
+                            <div class="rest-grid">
+                                <div class="rest-item blocked">✕ import / __import__</div>
+                                <div class="rest-item blocked">✕ eval / exec</div>
+                                <div class="rest-item blocked">✕ open / getattr / setattr</div>
+                                <div class="rest-item blocked">✕ globals / locals / dir</div>
+                                <div class="rest-item blocked">✕ compile / breakpoint</div>
+                                <div class="rest-item blocked">✕ Non-ASCII characters</div>
+                                <div class="rest-item allowed">✓ print / input</div>
+                                <div class="rest-item allowed">✓ Math operations</div>
+                                <div class="rest-item allowed">✓ String manipulation</div>
+                                <div class="rest-item allowed">✓ List / dict / set ops</div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="iaf-btn primary full-w" id="submit-btn">
+                        <span class="btn-icon">▶</span> Execute Script
+                    </button>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="iaf-footer">
+        <div class="footer-inner">
+            <span class="footer-left">CLASSIFICATION: RESTRICTED</span>
+            <span class="footer-center">© 2025 Indian Air Force — Directorate of Cyber Operations</span>
+            <span class="footer-right" id="clock">--:--:-- IST</span>
+        </div>
+    </footer>
+
+    <script>
+        // Clock
+        function tick() {
+            const ist = new Date(new Date().toLocaleString("en-US", {
+                timeZone: "Asia/Kolkata"
+            }));
+            document.getElementById('clock').textContent = [ist.getHours(), ist.getMinutes(), ist.getSeconds()]
+                .map(n => String(n).padStart(2, '0')).join(':') + ' IST';
+        }
+        setInterval(tick, 1000);
+        tick();
+
+        // Drop zone interaction
+        const zone = document.getElementById('drop-zone');
+        const fileInput = document.getElementById('file-input');
+        const selected = document.getElementById('file-selected');
+        const nameDisplay = document.getElementById('file-name-display');
+
+        zone.addEventListener('click', () => fileInput.click());
+
+        zone.addEventListener('dragover', e => {
+            e.preventDefault();
+            zone.classList.add('dragover');
+        });
+        zone.addEventListener('dragleave', () => zone.classList.remove('dragover'));
+        zone.addEventListener('drop', e => {
+            e.preventDefault();
+            zone.classList.remove('dragover');
+            const file = e.dataTransfer.files[0];
+            if (file) showFile(file.name);
+            const dt = new DataTransfer();
+            dt.items.add(e.dataTransfer.files[0]);
+            fileInput.files = dt.files;
+        });
+
+        fileInput.addEventListener('change', () => {
+            if (fileInput.files[0]) showFile(fileInput.files[0].name);
+        });
+
+        function showFile(name) {
+            selected.style.display = 'flex';
+            nameDisplay.textContent = name;
+            zone.classList.add('has-file');
+        }
+
+        // Submit loading state
+        document.getElementById('upload-form').addEventListener('submit', () => {
+            const btn = document.getElementById('submit-btn');
+            btn.textContent = '⏳ Executing...';
+            btn.disabled = true;
+        });
+    </script>
+</body>
+
+</html>

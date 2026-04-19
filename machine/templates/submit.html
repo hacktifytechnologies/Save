@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IAF-CSRT | Execution Results</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&family=Exo+2:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <div class="classif-bar">
+        <span class="classif-text">⬛ RESTRICTED — IAF CYBER OPERATIONS DIVISION — AUTHORISED PERSONNEL ONLY ⬛</span>
+    </div>
+
+    <nav class="iaf-navbar">
+        <div class="nav-inner">
+            <div class="nav-brand">
+                <div class="brand-emblem">
+                    <div class="emblem-ring outer"></div>
+                    <div class="emblem-ring inner"></div>
+                    <span class="emblem-core">⌘</span>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-title">IAF-CSRT</span>
+                    <span class="brand-subtitle">Code Sandbox Runtime Terminal</span>
+                </div>
+            </div>
+            <div class="nav-links">
+                <a href="/" class="nav-link">⌂ Dashboard</a>
+                <a href="/upload" class="nav-link">⬆ Upload Script</a>
+                <div class="nav-status">
+                    <span class="status-dot"></span>
+                    <span class="status-label">RUNTIME ACTIVE</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="alert-ticker">
+        <span class="ticker-label">OUTPUT</span>
+        <div class="ticker-wrap">
+            <span class="ticker-text">Execution complete — Results displayed below &nbsp;|&nbsp; All output is captured from stdout &nbsp;|&nbsp; Submit another script via the Upload page</span>
+        </div>
+    </div>
+
+    <main class="portal-main">
+        <div class="portal-container narrow">
+
+            <div class="page-header">
+                <div class="breadcrumb">
+                    <a href="/" class="bc">Dashboard</a>
+                    <span class="bc-sep">›</span>
+                    <a href="/upload" class="bc">Upload Script</a>
+                    <span class="bc-sep">›</span>
+                    <span class="bc active">Results</span>
+                </div>
+                <h1 class="page-title">Execution Results</h1>
+                <p class="page-sub">Script has been validated and executed in the sandbox. Output captured below.</p>
+            </div>
+
+            <!-- Code submitted -->
+            <div class="result-panel">
+                <div class="panel-head">
+                    <span>📄 SUBMITTED CODE</span>
+                    <span class="panel-ref">SANDBOX: Python 3.8</span>
+                </div>
+                <div class="panel-body no-pad">
+                    <div class="code-toolbar">
+                        <span class="code-lang">python</span>
+                        <button class="copy-btn" onclick="copyCode('code-block')">⎘ Copy</button>
+                    </div>
+                    <pre class="code-block" id="code-block"><code>{% for line in code %}{{ line }}
+{% endfor %}</code></pre>
+                </div>
+            </div>
+
+            <!-- Output -->
+            <div class="result-panel">
+                <div class="panel-head output-head">
+                    <span>⚡ EXECUTION OUTPUT</span>
+                    <div class="output-meta">
+                        <span class="exec-badge">STDOUT</span>
+                    </div>
+                </div>
+                <div class="panel-body no-pad">
+                    <pre class="output-block" id="output-block">{% for line in text %}{{ line }}
+{% endfor %}</pre>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="result-actions">
+                <a href="/upload" class="iaf-btn primary">
+                    <span>⬆</span> Submit Another Script
+                </a>
+                <a href="/" class="iaf-btn secondary">
+                    <span>⌂</span> Return to Dashboard
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="iaf-footer">
+        <div class="footer-inner">
+            <span class="footer-left">CLASSIFICATION: RESTRICTED</span>
+            <span class="footer-center">© 2025 Indian Air Force — Directorate of Cyber Operations</span>
+            <span class="footer-right" id="clock">--:--:-- IST</span>
+        </div>
+    </footer>
+
+    <script>
+        function tick() {
+            const ist = new Date(new Date().toLocaleString("en-US", {
+                timeZone: "Asia/Kolkata"
+            }));
+            document.getElementById('clock').textContent = [ist.getHours(), ist.getMinutes(), ist.getSeconds()]
+                .map(n => String(n).padStart(2, '0')).join(':') + ' IST';
+        }
+        setInterval(tick, 1000);
+        tick();
+
+        function copyCode(id) {
+            const text = document.getElementById(id).innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                const btn = document.querySelector('.copy-btn');
+                btn.textContent = '✓ Copied';
+                setTimeout(() => btn.textContent = '⎘ Copy', 2000);
+            });
+        }
+    </script>
+</body>
+
+</html>

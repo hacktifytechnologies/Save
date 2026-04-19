@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IAF-CSRT | Code Sandbox Runtime Terminal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&family=Exo+2:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<!-- Classification bar -->
+<div class="classif-bar">
+    <span class="classif-text">⬛ RESTRICTED — IAF CYBER OPERATIONS DIVISION — AUTHORISED PERSONNEL ONLY ⬛</span>
+</div>
+
+<!-- Navbar -->
+<nav class="iaf-navbar">
+    <div class="nav-inner">
+        <div class="nav-brand">
+            <div class="brand-emblem">
+                <div class="emblem-ring outer"></div>
+                <div class="emblem-ring inner"></div>
+                <span class="emblem-core">⌘</span>
+            </div>
+            <div class="brand-text">
+                <span class="brand-title">IAF-CSRT</span>
+                <span class="brand-subtitle">Code Sandbox Runtime Terminal</span>
+            </div>
+        </div>
+        <div class="nav-links">
+            <a href="/" class="nav-link active">⌂ Dashboard</a>
+            <a href="/upload" class="nav-link">⬆ Upload Script</a>
+            <div class="nav-status">
+                <span class="status-dot"></span>
+                <span class="status-label">RUNTIME ACTIVE</span>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Ticker -->
+<div class="alert-ticker">
+    <span class="ticker-label">NOTICE</span>
+    <div class="ticker-wrap">
+        <span class="ticker-text">Sandbox restrictions enforced — imports disabled &nbsp;|&nbsp; All submissions are logged and reviewed &nbsp;|&nbsp; Unauthorised access attempts will be reported to IAF-CERT &nbsp;|&nbsp; Approved scripting languages: Python 3.8 only</span>
+    </div>
+</div>
+
+<!-- Hero -->
+<main class="portal-main">
+    <div class="portal-container">
+
+        <div class="hero-section">
+            <div class="hero-left">
+                <div class="hero-tag">OPERATIONAL SYSTEM — v3.8.5</div>
+                <h1 class="hero-title">Python Script<br><span class="hero-accent">Execution Sandbox</span></h1>
+                <p class="hero-desc">
+                    The IAF Code Sandbox Runtime Terminal allows authorised cyber personnel to submit and execute Python scripts in an isolated, monitored environment. All code runs under strict execution policies — no external imports, no system calls.
+                </p>
+                <div class="hero-actions">
+                    <a href="/upload" class="iaf-btn primary">
+                        <span class="btn-icon">⬆</span> Upload & Execute
+                    </a>
+                    <a href="/uploads/" class="iaf-btn secondary">
+                        <span class="btn-icon">📁</span> View Uploads
+                    </a>
+                </div>
+            </div>
+            <div class="hero-right">
+                <div class="terminal-preview">
+                    <div class="term-header">
+                        <span class="term-dot red"></span>
+                        <span class="term-dot amber"></span>
+                        <span class="term-dot green"></span>
+                        <span class="term-title">sandbox@iaf-csrt:~$</span>
+                    </div>
+                    <div class="term-body">
+                        <div class="term-line"><span class="prompt">$</span> submit script.py</div>
+                        <div class="term-line out">▶ Validating code structure...</div>
+                        <div class="term-line out">▶ Checking for restricted keywords...</div>
+                        <div class="term-line out success">✓ Validation passed</div>
+                        <div class="term-line out">▶ Executing in sandbox...</div>
+                        <div class="term-line out dim">Hello, World!</div>
+                        <div class="term-line out success">✓ Execution complete [0.021s]</div>
+                        <div class="term-line blink">█</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Info cards -->
+        <div class="info-grid">
+            <div class="info-card">
+                <div class="info-icon">🔒</div>
+                <h3 class="info-title">Restricted Execution</h3>
+                <p class="info-body">Imports are disabled. Dangerous builtins including <code>eval</code>, <code>exec</code>, <code>open</code>, <code>getattr</code> and others are blocked at the parser level before execution.</p>
+            </div>
+            <div class="info-card">
+                <div class="info-icon">⚡</div>
+                <h3 class="info-title">Fast Runtime</h3>
+                <p class="info-body">Scripts are executed with a strict 5-second timeout. Submissions are saved with a unique UUID filename. Output is captured and returned inline.</p>
+            </div>
+            <div class="info-card">
+                <div class="info-icon">📋</div>
+                <h3 class="info-title">Full Audit Trail</h3>
+                <p class="info-body">All uploaded scripts and results are logged. The uploads directory is accessible for review. All activity on this system is monitored per Standing Order IAF/CERT/2024/17.</p>
+            </div>
+            <div class="info-card">
+                <div class="info-icon">🐍</div>
+                <h3 class="info-title">Python 3.8 Only</h3>
+                <p class="info-body">Only Python 3.8 scripts are supported. Code must be valid, parseable Python. Scripts exceeding 1000 characters will be rejected automatically.</p>
+            </div>
+        </div>
+
+    </div>
+</main>
+
+<!-- Footer -->
+<footer class="iaf-footer">
+    <div class="footer-inner">
+        <span class="footer-left">CLASSIFICATION: RESTRICTED</span>
+        <span class="footer-center">© 2025 Indian Air Force — Directorate of Cyber Operations</span>
+        <span class="footer-right" id="clock">--:--:-- IST</span>
+    </div>
+</footer>
+
+<script>
+    function tick() {
+        const ist = new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Kolkata"}));
+        document.getElementById('clock').textContent =
+            [ist.getHours(),ist.getMinutes(),ist.getSeconds()]
+            .map(n=>String(n).padStart(2,'0')).join(':') + ' IST';
+    }
+    setInterval(tick,1000); tick();
+</script>
+</body>
+</html>
